@@ -1,0 +1,457 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  /* Font system (12 Dec 2026, user-directed revert): the Unbounded set was
+     rejected — its bold SLEUTH'S had "koi style type nahi" and the previous
+     set was better — so the earlier pairing is restored:
+     Anton — heavy condensed poster display for SLEUTH'S + display headings;
+     Bricolage Grotesque ExtraBold — section headings;
+     Instrument Serif italic — serif accent words inside headings;
+     Outfit — body text, buttons, inputs, exam questions;
+     JetBrains Mono — case-file labels/tags/chips.
+     Do not bring back Unbounded / Plus Jakarta Sans / Playfair Display /
+     IBM Plex Mono (or the earlier Bebas Neue / Poppins / Space Mono). */
+  --font-display: "Anton", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque", "Outfit", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+  /* Premium paper light theme (user-directed): warm cream paper base, teal +
+     warm amber accents, crisp dark ink text. No dark page backgrounds. */
+  --bg: #faf6ec;
+  --bg-2: #f4edda;
+  --surface: #fffdf6;
+  --surface-2: #f8f1e0;
+  --text: #1c2430;
+  --dim: #5c6572;
+  --border: #e0d4b8;
+  --accent: #0d9488;
+  --accent-deep: #0f766e;
+  --on-accent: #ffffff;
+  --pink: #f43f5e;
+  --amber: #b45309;
+  --red: #dc2626;
+  --green: #059669;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Sticky-safe guard against any stray horizontal overflow on phones */
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  overflow-x: hidden;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes spin-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.4); }
+  70% { box-shadow: 0 0 0 14px rgba(13, 148, 136, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+}
+@keyframes blob-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(6vw, 4vh) scale(1.15); }
+}
+@keyframes blob-drift-alt {
+  from { transform: translate(0, 0) scale(1.1); }
+  to { transform: translate(-5vw, -3vh) scale(0.95); }
+}
+/* Aurora background: large color washes that visibly travel, swap sides and
+   breathe — the page background is always in motion, never a flat color. */
+@keyframes aurora-a {
+  0% { transform: translate(-12vw, -8vh) scale(1); }
+  50% { transform: translate(16vw, 10vh) scale(1.25); }
+  100% { transform: translate(-12vw, -8vh) scale(1); }
+}
+@keyframes aurora-b {
+  0% { transform: translate(10vw, 6vh) scale(1.15); }
+  50% { transform: translate(-14vw, -10vh) scale(0.9); }
+  100% { transform: translate(10vw, 6vh) scale(1.15); }
+}
+@keyframes aurora-c {
+  0% { transform: translate(0, 14vh) scale(0.95) rotate(0deg); }
+  50% { transform: translate(-6vw, -12vh) scale(1.2) rotate(40deg); }
+  100% { transform: translate(0, 14vh) scale(0.95) rotate(0deg); }
+}
+@keyframes hue-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+/* Floating evidence chips that bob around the hero seal */
+@keyframes float-chip {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(-14px) rotate(var(--tilt, 0deg)); }
+}
+@keyframes bob-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes gradient-pan {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes scan-sweep {
+  0% { top: -12%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { top: 104%; opacity: 0; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-9px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes blink-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes ripple-anim {
+  from { transform: scale(0); opacity: 0.55; }
+  to { transform: scale(4); opacity: 0; }
+}
+@keyframes question-in {
+  from { opacity: 0; transform: translateX(34px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes grid-drift {
+  from { background-position: 0 0; }
+  to { background-position: 56px 56px; }
+}
+@keyframes tape-slide {
+  from { background-position: 0 0; }
+  to { background-position: 51px 0; }
+}
+@keyframes stamp-in {
+  0% { opacity: 0; transform: scale(2.3) rotate(-16deg); }
+  60% { opacity: 1; transform: scale(0.93) rotate(-7deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35), 0 0 44px -10px rgba(245, 158, 11, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0), 0 0 64px -6px rgba(245, 158, 11, 0.6); }
+}
+
+/* Crime-scene caution tape: diagonal amber/black stripes that keep sliding */
+.caution-tape {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #f5b942 0 18px,
+    #17130a 18px 36px
+  );
+  background-size: 51px 51px;
+  animation: tape-slide 1.4s linear infinite;
+}
+
+/* Rubber-stamp verdict (result screen, credential cards) */
+.anim-stamp { animation: stamp-in 0.55s cubic-bezier(0.22, 1.2, 0.36, 1) 0.25s both; }
+.stamp {
+  display: inline-block;
+  border: 3px solid currentColor;
+  border-radius: 6px;
+  padding: 0.3rem 0.9rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  transform: rotate(-8deg);
+  opacity: 0.92;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.92 0.08'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-size: 120px 60px;
+}
+
+/* Evidence tag: punched-hole label pinned to a card corner */
+.evidence-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--amber);
+  background: rgba(217, 119, 6, 0.08);
+  color: var(--amber);
+  border-radius: 4px;
+  padding: 0.28rem 0.7rem 0.28rem 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transform: rotate(-1.3deg);
+}
+.evidence-tag::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 9999px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.5px var(--amber);
+}
+
+.anim-glow { animation: glow-pulse 2.8s ease-in-out infinite; }
+
+.anim-marquee { animation: marquee 30s linear infinite; }
+.anim-spin-slow { animation: spin-slow 46s linear infinite; }
+.anim-spin-rev { animation: spin-rev 70s linear infinite; }
+.anim-float { animation: float-y 6s ease-in-out infinite; }
+.anim-pulse-ring { animation: pulse-ring 2.4s ease-out infinite; }
+.anim-shake { animation: shake-x 0.45s ease-in-out; }
+.anim-pop { animation: pop-in 0.35s cubic-bezier(0.22, 1.4, 0.36, 1) both; }
+.anim-toast { animation: toast-in 0.3s cubic-bezier(0.22, 1.2, 0.36, 1) both; }
+.anim-question { animation: question-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Scroll reveals are driven by GSAP ScrollTrigger (see Reveal in ui.tsx).
+   Animate.css attention effect for primary call-to-action buttons: */
+.attn:hover {
+  animation: pulse 0.8s ease-in-out;
+}
+
+/* Halftone dot-grid backdrop (evidence-lab bench paper) */
+.dotgrid {
+  background-image: radial-gradient(rgba(15, 118, 110, 0.13) 1.3px, transparent 1.4px);
+  background-size: 26px 26px;
+  animation: grid-drift 16s linear infinite;
+}
+
+/* Animated multi-hue gradient text for headline lines: teal → sky → amber →
+   rose, flowing continuously so the title itself is always in motion */
+.grad-text {
+  background: linear-gradient(92deg, #0f766e, #0284c7, #d97706, #e11d48, #0f766e);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 6s linear infinite;
+}
+
+/* Giant outlined ghost word behind the hero */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(15, 118, 110, 0.16);
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+/* ---------- Animated aurora page background ----------
+   Four large saturated color washes drift across the whole page on different
+   paths and speeds, over a slowly flowing multi-color gradient wash — so the
+   background visibly moves and changes color everywhere, top to bottom. */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  will-change: transform;
+}
+.aurora-teal {
+  width: 62vw;
+  height: 62vw;
+  top: -14%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.55), transparent 65%);
+  animation: aurora-a 11s ease-in-out infinite;
+}
+.aurora-amber {
+  width: 56vw;
+  height: 56vw;
+  top: 18%;
+  right: -12%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.5), transparent 65%);
+  animation: aurora-b 13s ease-in-out infinite;
+}
+.aurora-rose {
+  width: 52vw;
+  height: 52vw;
+  top: 52%;
+  left: 16%;
+  background: radial-gradient(circle, rgba(251, 113, 133, 0.42), transparent 65%);
+  animation: aurora-c 15s ease-in-out infinite;
+}
+.aurora-sky {
+  width: 48vw;
+  height: 48vw;
+  bottom: -16%;
+  right: 8%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.42), transparent 65%);
+  animation: aurora-a 17s ease-in-out infinite reverse;
+}
+/* Flowing rainbow-tinted wash under the blobs */
+.aurora-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(45, 212, 191, 0.16),
+    rgba(250, 204, 21, 0.14),
+    rgba(251, 113, 133, 0.13),
+    rgba(56, 189, 248, 0.15),
+    rgba(45, 212, 191, 0.16)
+  );
+  background-size: 220% 220%;
+  animation: hue-flow 14s linear infinite;
+}
+/* Fine dot texture drifting over the colors */
+.paper-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(28, 36, 48, 0.07) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  animation: grid-drift 9s linear infinite;
+}
+
+/* Floating evidence chips (hero decoration) */
+.float-chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 14px 30px -12px rgba(28, 36, 48, 0.35);
+  animation: float-chip 5s ease-in-out infinite;
+  will-change: transform;
+}
+.anim-bob { animation: bob-soft 4.5s ease-in-out infinite; }
+
+/* Teal variant of the caution tape (footer / divider strips) */
+.caution-tape-alt {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--accent-deep) 0 18px,
+    #fdfaf2 18px 36px
+  );
+  background-size: 51px 51px;
+  animation: tape-slide 1.4s linear infinite;
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-deep), #d97706);
+  border-radius: 8px;
+}
+
+/* Scanline sweep used on the hero seal */
+.scanline {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 22%;
+  background: linear-gradient(180deg, transparent, rgba(13, 148, 136, 0.16), transparent);
+  animation: scan-sweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Ripple host for buttons */
+.ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-ink {
+  position: absolute;
+  border-radius: 9999px;
+  background: currentColor;
+  pointer-events: none;
+  animation: ripple-anim 0.65s ease-out forwards;
+}
+
+/* Exam mode: nothing selectable, nothing draggable */
+.exam-locked {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.exam-locked img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}

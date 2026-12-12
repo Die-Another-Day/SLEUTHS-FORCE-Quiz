@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-cvm/
+*.db
+*.db-shm
+*.db-wal
+.tsbuildinfo*
+.bun-cache/
+audits/
